@@ -3,7 +3,7 @@ let liveStream = null;
 let liveSocket = null;
 let liveTimer = null;
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = "https://trinetra-lite-backend.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
@@ -515,9 +515,11 @@ async function startLiveCamera() {
         $("liveStatus").textContent = "Camera opened. Connecting to AI...";
 
         // Connect to backend
-        liveSocket = new WebSocket(
-            "ws://127.0.0.1:8000/ws/live-detection"
-        );
+        const WS_BASE = API_BASE.replace(/^http/, "ws");
+
+liveSocket = new WebSocket(
+    `${WS_BASE}/ws/live-detection`
+);
 
         liveSocket.onopen = () => {
             $("liveStatus").textContent =
