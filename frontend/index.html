@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trinetra Lite | AI Surveillance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">T</div>
+            <h2>Trinetra Lite</h2>
+            <span>AI SURVEILLANCE SYSTEM</span>
+        </div>
+
+        <nav>
+            <a class="nav-link active" href="#dashboard" data-page="dashboard">▦ <span>Dashboard</span></a>
+            <a class="nav-link" href="#cameras" data-page="cameras">▣ <span>Cameras</span></a>
+            <a class="nav-link" href="#detections" data-page="detections">☷ <span>Detections</span></a>
+            <a class="nav-link" href="#alerts" data-page="alerts">⚠ <span>Alerts</span></a>
+            <a class="nav-link" href="#live" data-page="live">◉ <span>Live Stream</span></a>
+            <a class="nav-link" href="#settings" data-page="settings">⚙ <span>Settings</span></a>
+            <a href="#" class="nav-link" data-page="reports">
+    <span>📊</span>
+    <span>Reports & Analytics</span>
+</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="user-avatar">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System User</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-btn" id="menuBtn">☰</button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+                <span class="date-display" id="currentDate">--</span>
+                <button class="refresh-btn" id="refreshBtn">↻ Refresh Data</button>
+            </div>
+        </header>
+
+        <section class="page-section" id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <h2>Surveillance Overview</h2>
+                    <p>AI-powered aerial surveillance and object monitoring</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-heading">TOTAL ANALYSES <span>▤</span></div>
+                    <h2 id="totalAnalyses">0</h2>
+                    <p>Uploaded video sessions</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">COMPLETED ANALYSES <span>✓</span></div>
+                    <h2 id="completedAnalyses">0</h2>
+                    <p>Successfully processed</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">TOTAL ALERTS <span class="red-icon">●</span></div>
+                    <h2 id="totalAlerts">0</h2>
+                    <p>Recorded threshold alerts</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-heading">TRACKED OBJECTS <span>◎</span></div>
+                    <h2 id="trackedObjects">0</h2>
+                    <p>Latest analysis session</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel video-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>VIDEO SURVEILLANCE</h3>
+                            <p>Upload and analyse recorded footage</p>
+                        </div>
+                        <span class="live-label">● READY</span>
+                    </div>
+
+                    <div class="video-area" id="videoArea">
+                        <div class="video-placeholder" id="videoPlaceholder">
+                            <div class="camera-icon">▣</div>
+                            <h3>Surveillance Preview</h3>
+                            <p>Upload a video to begin AI analysis</p>
+                        </div>
+                        <video id="processedVideo" controls hidden></video>
+                    </div>
+
+                    <div class="upload-controls">
+                        <label for="videoFile" class="choose-file">Choose Video</label>
+                        <input type="file" id="videoFile" accept="video/mp4,video/avi,video/quicktime,video/x-matroska">
+                        <button class="analyse-btn" id="analyseBtn">Start Analysis</button>
+                    </div>
+
+                    <div class="progress-message" id="uploadMessage">
+                        Supported formats: MP4, AVI, MOV, MKV
+                    </div>
+                </div>
+
+                <div class="panel alerts-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>ALERTS LOG</h3>
+                            <p>Recent detection events</p>
+                        </div>
+                        <a href="#alerts" class="view-all">View all</a>
+                    </div>
+                    <div id="alertList" class="alert-list">
+                        <p class="empty-state">No alerts recorded yet.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bottom-grid">
+                <div class="panel detection-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>OBJECT DETECTION SUMMARY</h3>
+                            <p>Maximum detected objects in the latest video</p>
+                        </div>
+                    </div>
+                    <div id="detectionSummary" class="detection-summary">
+                        <p class="empty-state">Upload a video to see detection statistics.</p>
+                    </div>
+                </div>
+
+                <div class="panel system-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>SYSTEM STATUS</h3>
+                            <p>Backend connection status</p>
+                        </div>
+                    </div>
+                    <div class="backend-status">
+                        <span class="status-dot"></span>
+                        <div>
+                            <strong id="backendStatus">Checking backend...</strong>
+                            <small id="databaseStatus">Database status unavailable</small>
+                        </div>
+                    </div>
+                    <div class="system-info">
+                        <div><span>Detection Model</span><strong>YOLOv8n</strong></div>
+                        <div><span>Tracking</span><strong>ByteTrack</strong></div>
+                        <div><span>Database</span><strong>SQLite</strong></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="page-section secondary-page" id="cameras" hidden>
+            <div class="panel">
+                <h2>Camera Management</h2>
+                <p>Camera input options will be configured here.</p>
+                <div class="info-box">Recorded video upload is currently available. Browser live-camera integration will be added in the next stage.</div>
+            </div>
+        </section>
+
+        
+<section class="page-section secondary-page" id="detections" hidden>
+    <div class="welcome">
+        <h2>Detection History</h2>
+        <p>View all recorded video analysis sessions.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-heading">TOTAL SESSIONS</div>
+            <h2 id="historyTotal">0</h2>
+            <p>Recorded sessions</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">COMPLETED</div>
+            <h2 id="historyCompleted">0</h2>
+            <p>Successful analyses</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>ANALYSIS RECORDS</h3>
+                <p>Previously processed videos</p>
+            </div>
+            <button class="refresh-btn" onclick="refreshDashboard()">
+                Refresh
+            </button>
+        </div>
+
+        <div id="detectionHistory" class="table-wrap">
+            Loading history...
+        </div>
+    </div>
+</section>
+
+
+        
+<section class="page-section secondary-page" id="alerts" hidden>
+
+    <div class="welcome">
+        <h2>Alert Management</h2>
+        <p>Monitor and review AI-generated surveillance alerts.</p>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-heading">TOTAL ALERTS</div>
+            <h2 id="alertTotal">0</h2>
+            <p>All recorded alerts</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">HIGH SEVERITY</div>
+            <h2 id="highAlerts">0</h2>
+            <p>High priority events</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">MEDIUM SEVERITY</div>
+            <h2 id="mediumAlerts">0</h2>
+            <p>Medium priority events</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">LOW SEVERITY</div>
+            <h2 id="lowAlerts">0</h2>
+            <p>Low priority events</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>SURVEILLANCE ALERT LOG</h3>
+                <p>All threshold-based detection events</p>
+            </div>
+
+            <button class="refresh-btn" onclick="refreshDashboard()">
+                Refresh Alerts
+            </button>
+        </div>
+
+        <div id="allAlerts" class="table-wrap">
+            Loading alerts...
+        </div>
+
+    </div>
+
+</section>
+
+<section class="page-section secondary-page" id="reports" hidden>
+
+    <div class="welcome">
+        <h2>Reports & Analytics</h2>
+        <p>Statistical overview of surveillance video analysis.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-heading">TOTAL ANALYSES</div>
+            <h2 id="reportAnalyses">0</h2>
+            <p>Uploaded videos analysed</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">TOTAL ALERTS</div>
+            <h2 id="reportAlerts">0</h2>
+            <p>Recorded threshold alerts</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">TRACKED OBJECTS</div>
+            <h2 id="reportTracked">0</h2>
+            <p>Unique tracking IDs across sessions</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-heading">COMPLETED</div>
+            <h2 id="reportCompleted">0</h2>
+            <p>Successfully analysed videos</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>OBJECT DETECTION SUMMARY</h3>
+                <p>Maximum detected count from the latest analysis</p>
+            </div>
+        </div>
+
+        <div id="reportObjectSummary" class="detection-summary">
+            No detection data available.
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>ALERT SEVERITY DISTRIBUTION</h3>
+                <p>Distribution of recorded surveillance alerts</p>
+            </div>
+        </div>
+
+        <div id="reportSeverity"></div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>REPORT GENERATION</h3>
+                <p>Print or save the current analytics summary.</p>
+            </div>
+        </div>
+
+        <button class="refresh-btn" onclick="window.print()">
+            Print / Save Report
+        </button>
+    </div>
+
+</section>
+
+
+        <section class="page-section secondary-page" id="live" hidden>
+
+    <div class="welcome">
+        <h2>Live Surveillance</h2>
+        <p>Monitor a live camera feed using AI object detection.</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>LIVE CAMERA FEED</h3>
+                <p id="liveStatus">Camera is not started.</p>
+            </div>
+            <span id="liveIndicator">● OFFLINE</span>
+        </div>
+
+        <img id="liveVideo"
+     alt="Live AI detection feed"
+     style="width:100%; max-height:420px; object-fit:contain; background:#080d18; border-radius:10px;">
+
+        <div style="display:flex; gap:12px; margin-top:15px;">
+            <button class="refresh-btn" id="startLiveBtn">
+                Start Camera
+            </button>
+
+            <button class="refresh-btn" id="stopLiveBtn">
+                Stop Camera
+            </button>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>LIVE DETECTION COUNTS</h3>
+                <p>Objects detected in the latest camera frame.</p>
+            </div>
+        </div>
+
+        <div id="liveCounts" class="detection-summary">
+            Waiting for camera...
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>LIVE ALERTS</h3>
+        <div id="liveAlerts">
+            No live alerts.
+        </div>
+    </div>
+
+</section>
+
+        <footer>Trinetra Lite © 2026 | AI-Based Aerial Surveillance System</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
